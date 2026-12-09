@@ -7,7 +7,7 @@ from src.listeners.messages.regex_message import regex_message_callback, registe
 class RegexMessageTest(IsolatedAsyncioTestCase):
     def setUp(self) -> None:
         self.say_mock = AsyncMock()
-        self.message = {'user': 'U123456', 'ts': '1234567890.123456'}
+        self.message = {'user': 'U123456', 'text': 'meu 111.444.777-35', 'ts': '1234567890.123456'}
 
     @patch('src.listeners.messages.regex_message.pattern')
     async def test_register_wires_the_callback_to_the_compiled_pattern_with_success(self, pattern_mock):
@@ -49,9 +49,33 @@ class RegexMessageTest(IsolatedAsyncioTestCase):
     @patch('src.listeners.messages.regex_message.logger')
     async def test_callback_logs_the_exception_when_the_message_has_no_user(self, logger_mock):
         # Act
-        await regex_message_callback({'ts': '1234567890.123456'}, self.say_mock)
+        await regex_message_callback({'text': 'meu 111.444.777-35', 'ts': '1234567890.123456'}, self.say_mock)
 
         # Assert
         logger_mock.error.assert_called_once()
         self.assertIsInstance(logger_mock.error.call_args[0][0], KeyError)
+        self.say_mock.assert_not_awaited()
+
+    @patch('src.listeners.messages.regex_message.pattern')
+    async def test_callback_ignores_the_message_when_no_sensitive_data_is_confirmed(self, pattern_mock):
+        # Arrange
+        pattern_mock.find_all.return_value = 0
+
+        # Act
+        await regex_message_callback(self.message, self.say_mock)
+
+        # Assert
+        pattern_mock.find_all.assert_called_once_with('meu 111.444.777-35')
+        self.say_mock.assert_not_awaited()
+
+    @patch('src.listeners.messages.regex_message.pattern')
+    async def test_callback_ignores_the_message_without_text(self, pattern_mock):
+        # Arrange
+        pattern_mock.find_all.return_value = 0
+
+        # Act
+        await regex_message_callback({'user': 'U123456', 'ts': '1234567890.123456'}, self.say_mock)
+
+        # Assert
+        pattern_mock.find_all.assert_called_once_with('')
         self.say_mock.assert_not_awaited()

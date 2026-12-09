@@ -14,6 +14,11 @@ async def register(app: App):
 
 async def regex_message_callback(message, say):
     try:
+        # The compiled pattern only pre-filters candidates; find_all applies
+        # the check-digit validation that decides if the data is sensitive.
+        if pattern.find_all(message.get('text', '')) == 0:
+            return
+
         user = message['user']
         text = f'{language.translate("Hello")} <@{user}>, {language.translate("Do not send sensitive info")}'
         await say(text=text, thread_ts=message.get('ts'))
