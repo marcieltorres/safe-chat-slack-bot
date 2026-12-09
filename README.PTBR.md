@@ -21,6 +21,15 @@ O SafeChat Slack Bot é um projeto open source desenvolvido para aumentar a segu
 ### Versão do bot interagindo em Inglês
 ![Bot working en](.docs/print_bot_working_in_en_language.png)
 
+## Dados detectados
+
+| Dado | Formatos | Validação |
+| --- | --- | --- |
+| CPF | `000.000.000-00` ou 11 dígitos | dígitos verificadores |
+| Cartão de crédito | 13 a 19 dígitos, `0000 0000 0000 0000` ou `0000 000000 00000` (espaços ou hífens) | Luhn |
+| E-mail | `nome@dominio.com` | só o padrão |
+| Telefone brasileiro | `(11) 99999-9999`, `11 99999 9999` ou só dígitos | só o padrão |
+
 ## Installando o bot no workspace
 
 ### Criando um Slack App usando o arquivo manifest.json

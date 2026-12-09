@@ -25,6 +25,35 @@ class PatternTest(TestCase):
     def test_if_text_with_invalid_cpf_that_is_a_phone_still_counts(self):
         self.assertEqual(self.pattern.find_all("11999999999"), 1)
 
+    def test_if_text_can_be_a_credit_card_with_success(self):
+        self.assertEqual(self.pattern.find_all("4111111111111111"), 1)
+        self.assertEqual(self.pattern.find_all("4222222222222"), 1)
+
+    def test_if_text_can_be_a_credit_card_formatted_with_success(self):
+        self.assertEqual(self.pattern.find_all("5555 5555 5555 4444"), 1)
+        self.assertEqual(self.pattern.find_all("6011-0009-9013-9424"), 1)
+
+    def test_if_text_can_be_an_amex_card_formatted_with_success(self):
+        self.assertEqual(self.pattern.find_all("3782 822463 10005"), 1)
+
+    def test_if_text_with_invalid_credit_card_check_digit_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("4111111111111112"), 0)
+        self.assertEqual(self.pattern.find_all("4111 1111 1111 1112"), 0)
+
+    def test_if_text_with_repeated_digit_credit_card_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("0000000000000000"), 0)
+        self.assertEqual(self.pattern.find_all("0000 0000 0000 0000"), 0)
+
+    def test_if_text_with_cpf_and_phone_separated_by_space_still_counts_both(self):
+        self.assertEqual(self.pattern.find_all("11144477735 11999999999"), 2)
+
+    def test_if_text_contains_credit_card_cpf_and_email_with_success(self):
+        random_text = """
+            Cartao 4111 1111 1111 1111, titular 111.444.777-35,
+            recibo para financeiro@empresa.com
+        """
+        self.assertEqual(self.pattern.find_all(random_text), 3)
+
     def test_if_text_can_be_an_email_with_success(self):
         self.assertEqual(self.pattern.find_all("teste@teste.com"), 1)
 
