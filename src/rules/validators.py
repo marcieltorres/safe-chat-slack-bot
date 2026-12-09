@@ -19,3 +19,26 @@ def is_valid_cpf(candidate: str) -> bool:
             return False
 
     return True
+
+
+def is_valid_credit_card(candidate: str) -> bool:
+    """Validate a credit card candidate with the Luhn algorithm.
+
+    Card numbers have 13 to 19 digits and the last one is a Luhn check
+    digit. Sequences of a single repeated digit (0000000000000000, ...)
+    are never treated as cards, since some of them pass the Luhn check.
+    """
+    digits = [int(d) for d in candidate if d.isdigit()]
+
+    if not 13 <= len(digits) <= 19 or len(set(digits)) == 1:
+        return False
+
+    checksum = 0
+    for index, digit in enumerate(reversed(digits)):
+        if index % 2 == 1:
+            digit *= 2
+            if digit > 9:
+                digit -= 9
+        checksum += digit
+
+    return checksum % 10 == 0

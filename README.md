@@ -21,6 +21,15 @@ SafeChat Slack Bot is an open-source project designed to enhance data security w
 ### English version
 ![Bot working en](.docs/print_bot_working_in_en_language.png)
 
+## Detected data
+
+| Data | Formats | Validation |
+| --- | --- | --- |
+| CPF | `000.000.000-00` or 11 digits | check digits |
+| Credit card | 13 to 19 digits, `0000 0000 0000 0000` or `0000 000000 00000` (spaces or hyphens) | Luhn |
+| Email | `name@domain.com` | pattern only |
+| Brazilian phone number | `(11) 99999-9999`, `11 99999 9999` or digits only | pattern only |
+
 ## Installing on workspace
 
 ### Create a Slack App using manifest.json file

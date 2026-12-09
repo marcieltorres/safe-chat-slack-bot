@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
+### Added
+
+- Detection of credit card numbers: 13 to 19 digits, unformatted or grouped as `0000 0000 0000 0000` or `0000 000000 00000` with spaces or hyphens. A card-shaped number only counts when it passes the Luhn check.
+- README section listing every detected data type.
+
+### Changed
+
+- The warning message now mentions credit card numbers.
+
 ## [0.1.2] - 2026-12-09
 
 ### Fixed
@@ -28,7 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for edited messages (`message_changed` subtype).
 - Internationalization via gettext (`en`, `pt_BR`).
 
-[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.2...HEAD
+[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.2...0.2.0
 [0.1.2]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/marcieltorres/safe-chat-slack-bot/releases/tag/0.1.0
