@@ -12,6 +12,7 @@ from src.listeners.register import register_listeners
 # Obviously fake values: no real credential, workspace or person is referenced here.
 FAKE_ENVIRONMENT = {"SLACK_BOT_TOKEN": "xoxb-not-a-real-bot-credential"}
 FAKE_CPF = '111.444.777-35'
+FAKE_INVALID_CPF = '123.456.789-01'
 BOT_USER_ID = 'U000BOT'
 CHANNEL_ID = 'C000000'
 USER_ID = 'U000000'
@@ -98,6 +99,17 @@ class MessageFlowTest(IsolatedAsyncioTestCase):
     async def test_new_message_without_sensitive_data_is_ignored_with_success(self):
         # Act
         response = await self.app.async_dispatch(build_event_request(build_new_message_event('bom dia a todos')))
+
+        # Assert
+        self.assertEqual(response.status, 200)
+        self.post_message_mock.assert_not_awaited()
+
+    async def test_new_message_with_invalid_cpf_check_digits_is_ignored_with_success(self):
+        # Arrange
+        event = build_new_message_event(f'meu {FAKE_INVALID_CPF}')
+
+        # Act
+        response = await self.app.async_dispatch(build_event_request(event))
 
         # Assert
         self.assertEqual(response.status, 200)
