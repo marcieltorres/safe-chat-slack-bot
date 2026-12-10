@@ -91,3 +91,23 @@ def is_valid_cnh(candidate: str) -> bool:
     second = 0 if second >= 10 else second - discount
 
     return digits[9] == first and digits[10] == second
+
+
+def is_valid_pis(candidate: str) -> bool:
+    """Validate a PIS/NIS/NIT candidate by its check digit.
+
+    A PIS has 11 digits and the last one is a check digit computed with
+    mod 11 over the first ten, using weights 3, 2, 9..2. With a single
+    check digit, about 1 in 10 random 11-digit sequences passes, which
+    is why only the formatted number is matched. Sequences of a single
+    repeated digit are never valid.
+    """
+    digits = [int(d) for d in candidate if d.isdigit()]
+
+    if len(digits) != 11 or len(set(digits)) == 1:
+        return False
+
+    remainder = sum(d * w for d, w in zip(digits[:10], [3, 2, 9, 8, 7, 6, 5, 4, 3, 2])) % 11
+    expected = 0 if remainder < 2 else 11 - remainder
+
+    return digits[10] == expected

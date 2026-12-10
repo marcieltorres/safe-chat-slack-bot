@@ -107,6 +107,29 @@ class PatternTest(TestCase):
         """
         self.assertEqual(self.pattern.find_all(random_text), 2)
 
+    def test_if_text_can_be_a_pis_formatted_with_success(self):
+        self.assertEqual(self.pattern.find_all("697.03097.01-3"), 1)
+
+    def test_if_text_can_be_a_pis_with_zero_check_digit_with_success(self):
+        self.assertEqual(self.pattern.find_all("535.39895.44-0"), 1)
+
+    def test_if_text_with_invalid_pis_check_digit_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("697.03097.01-4"), 0)
+
+    def test_if_text_with_repeated_digit_pis_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("111.11111.11-1"), 0)
+
+    def test_if_text_with_unformatted_pis_is_ignored(self):
+        # A single check digit lets 1 in 10 random 11-digit sequences
+        # pass, so only the formatted PIS is matched.
+        self.assertEqual(self.pattern.find_all("69703097013"), 0)
+
+    def test_if_text_contains_pis_and_cpf_with_success(self):
+        random_text = """
+            PIS 697.03097.01-3 e CPF 111.444.777-35 do colaborador
+        """
+        self.assertEqual(self.pattern.find_all(random_text), 2)
+
     def test_if_text_can_be_an_email_with_success(self):
         self.assertEqual(self.pattern.find_all("teste@teste.com"), 1)
 

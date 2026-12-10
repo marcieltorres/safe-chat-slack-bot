@@ -9,8 +9,9 @@ from src.rules.constants import (
     CREDIT_CARD_REGEX_PATTERN,
     EMAIL_REGEX_PATTERN,
     PHONE_REGEX_PATTERN,
+    PIS_REGEX_PATTERN,
 )
-from src.rules.validators import is_valid_cnh, is_valid_cnpj, is_valid_cpf, is_valid_credit_card
+from src.rules.validators import is_valid_cnh, is_valid_cnpj, is_valid_cpf, is_valid_credit_card, is_valid_pis
 
 
 class Pattern:
@@ -24,6 +25,7 @@ class Pattern:
         self.rules = []
         self.rules.append((CNPJ_REGEX_PATTERN, is_valid_cnpj))
         self.rules.append((CREDIT_CARD_REGEX_PATTERN, is_valid_credit_card))
+        self.rules.append((PIS_REGEX_PATTERN, is_valid_pis))
         self.rules.append((CNH_REGEX_PATTERN, is_valid_cnh))
         self.rules.append((CPF_REGEX_PATTERN, is_valid_cpf))
         self.rules.append((EMAIL_REGEX_PATTERN, None))

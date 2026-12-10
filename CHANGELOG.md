@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
+### Added
+
+- Detection of PIS/NIS/NIT in the `000.00000.00-0` format, with check-digit validation. Unformatted numbers are not matched: with a single check digit, about 1 in 10 random 11-digit sequences would pass.
+
+### Changed
+
+- The warning message now mentions PIS/NIS.
+
 ## [0.4.0] - 2026-12-10
 
 ### Added
@@ -59,7 +69,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for edited messages (`message_changed` subtype).
 - Internationalization via gettext (`en`, `pt_BR`).
 
-[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.5.0...HEAD
+[0.5.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.2...0.2.0
