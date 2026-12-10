@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-10
+
+### Fixed
+
+- Credit card numbers are now detected with any grouping: 13 to 19 digits split in groups of 3 to 6 by spaces, hyphens or dots, including double spaces and 19-digit numbers. Before, only `0000 0000 0000 0000` and the Amex `0000 000000 00000` layout were recognised.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added
@@ -39,7 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for edited messages (`message_changed` subtype).
 - Internationalization via gettext (`en`, `pt_BR`).
 
-[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.1...HEAD
+[0.2.1]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.2...0.2.0
 [0.1.2]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.0...0.1.1
