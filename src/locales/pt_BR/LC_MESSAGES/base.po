@@ -7,4 +7,4 @@ msgid "Hello"
 msgstr "Olá"
 
 msgid "Do not send sensitive info"
-msgstr "por favor não envie CPF, cartão de crédito, email, telefone (ou qualquer outro dado sensível) em canais públicos aqui pelo slack"
+msgstr "por favor não envie CPF, CNPJ, CNH, cartão de crédito, email, telefone (ou qualquer outro dado sensível) em canais públicos aqui pelo slack"

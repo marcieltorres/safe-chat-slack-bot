@@ -42,3 +42,52 @@ def is_valid_credit_card(candidate: str) -> bool:
         checksum += digit
 
     return checksum % 10 == 0
+
+
+def is_valid_cnpj(candidate: str) -> bool:
+    """Validate a CNPJ candidate by its check digits.
+
+    A CNPJ has 14 digits: the last two are check digits computed with
+    mod 11 over the previous ones, using weights 5..2, 9..2 for the first
+    and 6..2, 9..2 for the second. Sequences of a single repeated digit
+    (00000000000000, 11111111111111, ...) are never valid CNPJs.
+    """
+    digits = [int(d) for d in candidate if d.isdigit()]
+
+    if len(digits) != 14 or len(set(digits)) == 1:
+        return False
+
+    weights = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    for position in (12, 13):
+        checksum = sum(d * w for d, w in zip(digits[:position], weights[13 - position:]))
+        remainder = checksum % 11
+        expected = 0 if remainder < 2 else 11 - remainder
+        if digits[position] != expected:
+            return False
+
+    return True
+
+
+def is_valid_cnh(candidate: str) -> bool:
+    """Validate a CNH (driver's license) candidate by its check digits.
+
+    A CNH has 11 digits and the last two are check digits computed with
+    mod 11 over the first nine: weights 9..1 for the first and 1..9 for
+    the second. When the first remainder is 10 or more, the first digit
+    is 0 and the second is reduced by 2. Sequences of a single repeated
+    digit are never valid CNHs.
+    """
+    digits = [int(d) for d in candidate if d.isdigit()]
+
+    if len(digits) != 11 or len(set(digits)) == 1:
+        return False
+
+    first = sum(d * w for d, w in zip(digits[:9], range(9, 0, -1))) % 11
+    discount = 0
+    if first >= 10:
+        first, discount = 0, 2
+
+    second = sum(d * w for d, w in zip(digits[:9], range(1, 10))) % 11
+    second = 0 if second >= 10 else second - discount
+
+    return digits[9] == first and digits[10] == second

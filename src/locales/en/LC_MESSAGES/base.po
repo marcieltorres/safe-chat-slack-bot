@@ -2,4 +2,4 @@ msgid "Hello"
 msgstr "Hello"
 
 msgid "Do not send sensitive info"
-msgstr "please do not send social security number, credit card number, email, phone number (or any other sensitive data) on public channels here through slack"
+msgstr "please do not send social security number, company tax ID, driver's license number, credit card number, email, phone number (or any other sensitive data) on public channels here through slack"
