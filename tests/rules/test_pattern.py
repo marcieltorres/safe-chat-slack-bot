@@ -54,6 +54,82 @@ class PatternTest(TestCase):
         """
         self.assertEqual(self.pattern.find_all(random_text), 3)
 
+    def test_if_text_can_be_a_cnpj_with_success(self):
+        self.assertEqual(self.pattern.find_all("11222333000181"), 1)
+
+    def test_if_text_can_be_a_cnpj_formatted_with_success(self):
+        self.assertEqual(self.pattern.find_all("11.222.333/0001-81"), 1)
+
+    def test_if_text_can_be_a_cnpj_with_zero_check_digit_with_success(self):
+        self.assertEqual(self.pattern.find_all("11.222.333/0000-09"), 1)
+
+    def test_if_text_with_invalid_cnpj_check_digits_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("11.222.333/0001-82"), 0)
+        self.assertEqual(self.pattern.find_all("11222333000180"), 0)
+
+    def test_if_text_with_repeated_digit_cnpj_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("00000000000000"), 0)
+        self.assertEqual(self.pattern.find_all("11.111.111/1111-11"), 0)
+
+    def test_if_text_with_a_longer_digit_run_is_not_a_cnpj(self):
+        self.assertEqual(self.pattern.find_all("911222333000181"), 0)
+
+    def test_if_text_contains_cnpj_cpf_and_email_with_success(self):
+        random_text = """
+            Fornecedor 11.222.333/0001-81, responsavel 111.444.777-35,
+            contato financeiro@fornecedor.com
+        """
+        self.assertEqual(self.pattern.find_all(random_text), 3)
+
+    def test_if_text_with_a_card_that_is_not_a_cnpj_counts_as_card(self):
+        self.assertEqual(self.pattern.find_all("30569309025904"), 1)
+
+    def test_if_text_can_be_a_cnh_with_success(self):
+        self.assertEqual(self.pattern.find_all("25551257552"), 1)
+
+    def test_if_text_can_be_a_cnh_with_a_first_check_digit_reset_with_success(self):
+        self.assertEqual(self.pattern.find_all("68619418605"), 1)
+
+    def test_if_text_can_be_a_cnh_with_a_second_check_digit_reset_with_success(self):
+        self.assertEqual(self.pattern.find_all("14004041090"), 1)
+
+    def test_if_text_with_invalid_cnh_check_digits_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("25551257553"), 0)
+        self.assertEqual(self.pattern.find_all("25551257562"), 0)
+
+    def test_if_text_with_invalid_cnh_check_digit_after_a_reset_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("68619418600"), 0)
+
+    def test_if_text_contains_cnh_and_email_with_success(self):
+        random_text = """
+            Segue a CNH do motorista 25551257552
+            e o contato motorista@transportadora.com
+        """
+        self.assertEqual(self.pattern.find_all(random_text), 2)
+
+    def test_if_text_can_be_a_pis_formatted_with_success(self):
+        self.assertEqual(self.pattern.find_all("697.03097.01-3"), 1)
+
+    def test_if_text_can_be_a_pis_with_zero_check_digit_with_success(self):
+        self.assertEqual(self.pattern.find_all("535.39895.44-0"), 1)
+
+    def test_if_text_with_invalid_pis_check_digit_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("697.03097.01-4"), 0)
+
+    def test_if_text_with_repeated_digit_pis_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("111.11111.11-1"), 0)
+
+    def test_if_text_with_unformatted_pis_is_ignored(self):
+        # A single check digit lets 1 in 10 random 11-digit sequences
+        # pass, so only the formatted PIS is matched.
+        self.assertEqual(self.pattern.find_all("69703097013"), 0)
+
+    def test_if_text_contains_pis_and_cpf_with_success(self):
+        random_text = """
+            PIS 697.03097.01-3 e CPF 111.444.777-35 do colaborador
+        """
+        self.assertEqual(self.pattern.find_all(random_text), 2)
+
     def test_if_text_can_be_an_email_with_success(self):
         self.assertEqual(self.pattern.find_all("teste@teste.com"), 1)
 

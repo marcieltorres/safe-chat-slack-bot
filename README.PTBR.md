@@ -26,6 +26,9 @@ O SafeChat Slack Bot é um projeto open source desenvolvido para aumentar a segu
 | Dado | Formatos | Validação |
 | --- | --- | --- |
 | CPF | `000.000.000-00` ou 11 dígitos | dígitos verificadores |
+| CNPJ | `00.000.000/0000-00` ou 14 dígitos | dígitos verificadores |
+| CNH | 11 dígitos | dígitos verificadores |
+| PIS/NIS/NIT | só `000.00000.00-0` (sem formatação, 1 em cada 10 sequências aleatórias de 11 dígitos passaria) | dígito verificador |
 | Cartão de crédito | 13 a 19 dígitos, `0000 0000 0000 0000` ou `0000 000000 00000` (espaços ou hífens) | Luhn |
 | E-mail | `nome@dominio.com` | só o padrão |
 | Telefone brasileiro | `(11) 99999-9999`, `11 99999 9999` ou só dígitos | só o padrão |
