@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
+### Added
+
+- Detection of Brazilian CNH (driver's license) numbers, 11 digits. A CNH-shaped number only counts when its check digits are valid; an 11-digit number still counts if it is a valid CPF or a phone number.
+
+### Changed
+
+- The warning message now mentions CNH.
+
 ## [0.3.0] - 2026-12-10
 
 ### Added
@@ -49,7 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for edited messages (`message_changed` subtype).
 - Internationalization via gettext (`en`, `pt_BR`).
 
-[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.2...0.2.0
 [0.1.2]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.1.1...0.1.2

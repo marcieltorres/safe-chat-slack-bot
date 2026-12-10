@@ -3,13 +3,14 @@ from re import compile, fullmatch
 from typing import Callable, List, Optional, Tuple
 
 from src.rules.constants import (
+    CNH_REGEX_PATTERN,
     CNPJ_REGEX_PATTERN,
     CPF_REGEX_PATTERN,
     CREDIT_CARD_REGEX_PATTERN,
     EMAIL_REGEX_PATTERN,
     PHONE_REGEX_PATTERN,
 )
-from src.rules.validators import is_valid_cnpj, is_valid_cpf, is_valid_credit_card
+from src.rules.validators import is_valid_cnh, is_valid_cnpj, is_valid_cpf, is_valid_credit_card
 
 
 class Pattern:
@@ -23,6 +24,7 @@ class Pattern:
         self.rules = []
         self.rules.append((CNPJ_REGEX_PATTERN, is_valid_cnpj))
         self.rules.append((CREDIT_CARD_REGEX_PATTERN, is_valid_credit_card))
+        self.rules.append((CNH_REGEX_PATTERN, is_valid_cnh))
         self.rules.append((CPF_REGEX_PATTERN, is_valid_cpf))
         self.rules.append((EMAIL_REGEX_PATTERN, None))
         self.rules.append((PHONE_REGEX_PATTERN, None))

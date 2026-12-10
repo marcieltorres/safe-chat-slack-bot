@@ -84,6 +84,29 @@ class PatternTest(TestCase):
     def test_if_text_with_a_card_that_is_not_a_cnpj_counts_as_card(self):
         self.assertEqual(self.pattern.find_all("30569309025904"), 1)
 
+    def test_if_text_can_be_a_cnh_with_success(self):
+        self.assertEqual(self.pattern.find_all("25551257552"), 1)
+
+    def test_if_text_can_be_a_cnh_with_a_first_check_digit_reset_with_success(self):
+        self.assertEqual(self.pattern.find_all("68619418605"), 1)
+
+    def test_if_text_can_be_a_cnh_with_a_second_check_digit_reset_with_success(self):
+        self.assertEqual(self.pattern.find_all("14004041090"), 1)
+
+    def test_if_text_with_invalid_cnh_check_digits_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("25551257553"), 0)
+        self.assertEqual(self.pattern.find_all("25551257562"), 0)
+
+    def test_if_text_with_invalid_cnh_check_digit_after_a_reset_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("68619418600"), 0)
+
+    def test_if_text_contains_cnh_and_email_with_success(self):
+        random_text = """
+            Segue a CNH do motorista 25551257552
+            e o contato motorista@transportadora.com
+        """
+        self.assertEqual(self.pattern.find_all(random_text), 2)
+
     def test_if_text_can_be_an_email_with_success(self):
         self.assertEqual(self.pattern.find_all("teste@teste.com"), 1)
 

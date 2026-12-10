@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "safe-chat-slack-bot"
-version = "0.3.0"
+version = "0.4.0"
 description = "SafeChat Slack Bot is an open-source project designed to enhance data security within Slack workspaces"
 authors = ["Marciel Torres <marcielribeirotorres@gmail.com>"]
 license = "MIT"
