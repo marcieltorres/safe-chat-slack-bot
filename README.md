@@ -26,7 +26,7 @@ SafeChat Slack Bot is an open-source project designed to enhance data security w
 | Data | Formats | Validation |
 | --- | --- | --- |
 | CPF | `000.000.000-00` or 11 digits | check digits |
-| Credit card | 13 to 19 digits, `0000 0000 0000 0000` or `0000 000000 00000` (spaces or hyphens) | Luhn |
+| Credit card | 13 to 19 digits, unformatted or in groups split by spaces, hyphens or dots | Luhn |
 | Email | `name@domain.com` | pattern only |
 | Brazilian phone number | `(11) 99999-9999`, `11 99999 9999` or digits only | pattern only |
 

@@ -36,6 +36,12 @@ class PatternTest(TestCase):
     def test_if_text_can_be_an_amex_card_formatted_with_success(self):
         self.assertEqual(self.pattern.find_all("3782 822463 10005"), 1)
 
+    def test_if_text_can_be_a_credit_card_with_any_grouping_with_success(self):
+        self.assertEqual(self.pattern.find_all("4111.1111.1111.1111"), 1)
+        self.assertEqual(self.pattern.find_all("4111  1111  1111  1111"), 1)
+        self.assertEqual(self.pattern.find_all("3056 930902 5904"), 1)
+        self.assertEqual(self.pattern.find_all("6062 8262 2222 2222 222"), 1)
+
     def test_if_text_with_invalid_credit_card_check_digit_is_ignored(self):
         self.assertEqual(self.pattern.find_all("4111111111111112"), 0)
         self.assertEqual(self.pattern.find_all("4111 1111 1111 1112"), 0)
@@ -46,6 +52,8 @@ class PatternTest(TestCase):
 
     def test_if_text_with_cpf_and_phone_separated_by_space_still_counts_both(self):
         self.assertEqual(self.pattern.find_all("11144477735 11999999999"), 2)
+        self.assertEqual(self.pattern.find_all("11144477735 99999999"), 2)
+        self.assertEqual(self.pattern.find_all("111.444.777-35 9999-9999"), 2)
 
     def test_if_text_contains_credit_card_cpf_and_email_with_success(self):
         random_text = """
