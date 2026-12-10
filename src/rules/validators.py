@@ -42,3 +42,27 @@ def is_valid_credit_card(candidate: str) -> bool:
         checksum += digit
 
     return checksum % 10 == 0
+
+
+def is_valid_cnpj(candidate: str) -> bool:
+    """Validate a CNPJ candidate by its check digits.
+
+    A CNPJ has 14 digits: the last two are check digits computed with
+    mod 11 over the previous ones, using weights 5..2, 9..2 for the first
+    and 6..2, 9..2 for the second. Sequences of a single repeated digit
+    (00000000000000, 11111111111111, ...) are never valid CNPJs.
+    """
+    digits = [int(d) for d in candidate if d.isdigit()]
+
+    if len(digits) != 14 or len(set(digits)) == 1:
+        return False
+
+    weights = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    for position in (12, 13):
+        checksum = sum(d * w for d, w in zip(digits[:position], weights[13 - position:]))
+        remainder = checksum % 11
+        expected = 0 if remainder < 2 else 11 - remainder
+        if digits[position] != expected:
+            return False
+
+    return True
