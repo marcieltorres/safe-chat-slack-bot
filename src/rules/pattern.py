@@ -9,6 +9,7 @@ from src.rules.constants import (
     EMAIL_REGEX_PATTERN,
     PHONE_REGEX_PATTERN,
     PIS_REGEX_PATTERN,
+    RG_REGEX_PATTERN,
 )
 from src.rules.validators import is_valid_cnh, is_valid_cpf, is_valid_credit_card, is_valid_pis
 
@@ -21,7 +22,10 @@ class Pattern:
     def __init__(self) -> None:
         # Order matters: the rules are joined with "|", so longer numbers
         # must come first or the CPF regex consumes their first 11 digits.
+        # RG has no national format or check digit, so it only counts after
+        # an "RG" or "identidade" keyword and comes first to claim the number.
         self.rules = []
+        self.rules.append((RG_REGEX_PATTERN, None))
         self.rules.append((CREDIT_CARD_REGEX_PATTERN, is_valid_credit_card))
         self.rules.append((PIS_REGEX_PATTERN, is_valid_pis))
         self.rules.append((CNH_REGEX_PATTERN, is_valid_cnh))

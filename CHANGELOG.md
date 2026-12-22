@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+### Added
+
+- Detection of Brazilian RG (ID card) numbers, 7 to 9 digits with optional dots, hyphen and `X` check character, only when the word `RG` or `identidade` comes right before the number. RG has no national format, so a bare number is not matched.
+
+### Changed
+
+- The warning message now mentions RG.
+
 ## [0.4.0] - 2026-12-22
 
 ### Added
@@ -65,7 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for edited messages (`message_changed` subtype).
 - Internationalization via gettext (`en`, `pt_BR`).
 
-[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.5.0...HEAD
+[0.5.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.1...0.3.0
 [0.2.1]: https://github.com/marcieltorres/safe-chat-slack-bot/compare/0.2.0...0.2.1
