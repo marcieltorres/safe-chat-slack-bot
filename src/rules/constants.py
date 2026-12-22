@@ -1,3 +1,4 @@
+CNH_REGEX_PATTERN = "(?<![0-9])[0-9]{11}(?![0-9])"
 CPF_REGEX_PATTERN = "([0-9]{3}[.]?[0-9]{3}[.]?[0-9]{3}[-]?[0-9]{2})+"
 CREDIT_CARD_REGEX_PATTERN = (
     "(?<![0-9])"
