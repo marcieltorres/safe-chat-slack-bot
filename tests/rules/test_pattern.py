@@ -108,6 +108,28 @@ class PatternTest(TestCase):
         """
         self.assertEqual(self.pattern.find_all(random_text), 2)
 
+    def test_if_text_can_be_a_rg_after_the_keyword_with_success(self):
+        self.assertEqual(self.pattern.find_all("RG 12.345.678-9"), 1)
+        self.assertEqual(self.pattern.find_all("RG: 123456789"), 1)
+        self.assertEqual(self.pattern.find_all("rg 12.345.678-X"), 1)
+        self.assertEqual(self.pattern.find_all("identidade nº 1.234.567"), 1)
+        self.assertEqual(self.pattern.find_all("Meu RG é 12.345.678-9"), 1)
+
+    def test_if_text_with_a_rg_number_without_the_keyword_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("12.345.678-9"), 0)
+        self.assertEqual(self.pattern.find_all("RG\n12.345.678-9"), 0)
+
+    def test_if_text_with_the_keyword_but_no_rg_number_is_ignored(self):
+        self.assertEqual(self.pattern.find_all("o RG ficou pronto"), 0)
+        self.assertEqual(self.pattern.find_all("identidade visual 2024"), 0)
+        self.assertEqual(self.pattern.find_all("ORG 1234567"), 0)
+
+    def test_if_text_contains_rg_and_cpf_with_success(self):
+        random_text = """
+            RG 12.345.678-9 e CPF 111.444.777-35 do colaborador
+        """
+        self.assertEqual(self.pattern.find_all(random_text), 2)
+
     def test_if_text_can_be_an_email_with_success(self):
         self.assertEqual(self.pattern.find_all("teste@teste.com"), 1)
 
